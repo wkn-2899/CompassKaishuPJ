@@ -15,7 +15,13 @@ class Subjects extends Model
         'subject'
     ];
 
+    // 科目を選択しているユーザーを取得する
     public function users(){
-        return;// リレーションの定義
+        return $this->belongsToMany(
+            'App\Models\Users\User',
+            'subject_users',
+            'subject_id',
+            'user_id'
+        );
     }
 }
