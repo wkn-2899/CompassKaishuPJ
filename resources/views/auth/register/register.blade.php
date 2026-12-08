@@ -1,17 +1,25 @@
 <x-guest-layout>
   <form action="{{ route('registerPost') }}" method="POST">
+    @csrf
+
     <div class="w-100 vh-100 d-flex" style="align-items:center; justify-content:center;">
       <div class="w-25 vh-75 border p-3">
         <div class="register_form">
           <div class="d-flex mt-3" style="justify-content:space-between">
             <div class="" style="width:140px">
-              <label class="d-block m-0" style="font-size:13px">姓</label>
+                @error('over_name')
+                    <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+                @enderror
+                <label class="d-block m-0" style="font-size:13px">姓</label>
               <div class="border-bottom border-primary" style="width:140px;">
                 <input type="text" style="width:140px;" class="border-0 over_name" name="over_name">
               </div>
             </div>
             <div class="" style="width:140px">
-              <label class=" d-block m-0" style="font-size:13px">名</label>
+                @error('under_name')
+                    <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+                @enderror
+                <label class=" d-block m-0" style="font-size:13px">名</label>
               <div class="border-bottom border-primary" style="width:140px;">
                 <input type="text" style="width:140px;" class="border-0 under_name" name="under_name">
               </div>
@@ -19,12 +27,18 @@
           </div>
           <div class="d-flex mt-3" style="justify-content:space-between">
             <div class="" style="width:140px">
+              @error('over_name_kana')
+                  <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+              @enderror
               <label class="d-block m-0" style="font-size:13px">セイ</label>
               <div class="border-bottom border-primary" style="width:140px;">
                 <input type="text" style="width:140px;" class="border-0 over_name_kana" name="over_name_kana">
               </div>
             </div>
             <div class="" style="width:140px">
+              @error('under_name_kana')
+                  <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+              @enderror
               <label class="d-block m-0" style="font-size:13px">メイ</label>
               <div class="border-bottom border-primary" style="width:140px;">
                 <input type="text" style="width:140px;" class="border-0 under_name_kana" name="under_name_kana">
@@ -32,13 +46,19 @@
             </div>
           </div>
           <div class="mt-3">
+            @error('mail_address')
+                <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+            @enderror
             <label class="m-0 d-block" style="font-size:13px">メールアドレス</label>
             <div class="border-bottom border-primary">
-              <input type="mail" class="w-100 border-0 mail_address" name="mail_address">
+              <input type="email" class="w-100 border-0 mail_address" name="mail_address">
             </div>
           </div>
         </div>
         <div class="mt-3">
+          @error('sex')
+              <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+          @enderror
           <input type="radio" name="sex" class="sex" value="1">
           <label style="font-size:13px">男性</label>
           <input type="radio" name="sex" class="sex" value="2">
@@ -47,35 +67,21 @@
           <label style="font-size:13px">その他</label>
         </div>
         <div class="mt-3">
+          @error('old_year')
+              <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+          @enderror
+          @error('old_month')
+              <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+          @enderror
+          @error('old_day')
+              <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+          @enderror
           <label class="d-block m-0 aa" style="font-size:13px">生年月日</label>
           <select class="old_year" name="old_year">
-            <option value="none">-----</option>
-            <option value="1985">1985</option>
-            <option value="1986">1986</option>
-            <option value="1987">1987</option>
-            <option value="1988">1988</option>
-            <option value="1989">1989</option>
-            <option value="1990">1990</option>
-            <option value="1991">1991</option>
-            <option value="1992">1992</option>
-            <option value="1993">1993</option>
-            <option value="1994">1994</option>
-            <option value="1995">1995</option>
-            <option value="1996">1996</option>
-            <option value="1997">1997</option>
-            <option value="1998">1998</option>
-            <option value="1999">1999</option>
-            <option value="2000">2000</option>
-            <option value="2001">2001</option>
-            <option value="2002">2002</option>
-            <option value="2003">2003</option>
-            <option value="2004">2004</option>
-            <option value="2005">2005</option>
-            <option value="2006">2006</option>
-            <option value="2007">2007</option>
-            <option value="2008">2008</option>
-            <option value="2009">2009</option>
-            <option value="2010">2010</option>
+              <option value="none">-----</option>
+              @for ($year = 2000; $year <= date('Y'); $year++)
+                  <option value="{{ $year }}">{{ $year }}</option>
+              @endfor
           </select>
           <label style="font-size:13px">年</label>
           <select class="old_month" name="old_month">
@@ -131,6 +137,9 @@
           <label style="font-size:13px">日</label>
         </div>
         <div class="mt-3">
+          @error('role')
+              <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+          @enderror
           <label class="d-block m-0" style="font-size:13px">役職</label>
           <input type="radio" name="role" class="admin_role role" value="1">
           <label style="font-size:13px">教師(国語)</label>
@@ -151,6 +160,9 @@
           @endforeach
         </div>
         <div class="mt-3">
+          @error('password')
+              <p class="text-danger mb-1" style="font-size:11px">{{ $message }}</p>
+          @enderror
           <label class="d-block m-0" style="font-size:13px">パスワード</label>
           <div class="border-bottom border-primary">
             <input type="password" class="border-0 w-100 password" name="password">
@@ -174,5 +186,5 @@
   </form>
   </div>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-  <script src="{{ asset('js/register.js') }}" rel="stylesheet"></script>
+  <script src="{{ asset('js/register.js') }}"></script>
 </x-guest-layout>
