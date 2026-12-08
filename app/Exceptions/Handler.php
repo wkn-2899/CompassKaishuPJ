@@ -50,6 +50,11 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception)
     {
+        // ログインタイムアウトによるCSRFトークンエラーの場合はログイン画面へ戻す
+        if ($exception instanceof \Illuminate\Session\TokenMismatchException) {
+            return redirect()->route('loginView');
+        }
+
         return parent::render($request, $exception);
     }
 }
