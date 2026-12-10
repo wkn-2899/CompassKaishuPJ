@@ -7,8 +7,11 @@
           <div>
           </div>
           <div>
-            <span class="edit-modal-open" post_title="{{ $post->post_title }}" post_body="{{ $post->post }}" post_id="{{ $post->id }}">編集</span>
-            <a href="{{ route('post.delete', ['id' => $post->id]) }}">削除</a>
+              {{-- 自分の投稿の場合のみ編集・削除ボタンを表示する --}}
+              @if ($post->user_id == Auth::id())
+                  <span class="edit-modal-open" post_title="{{ $post->post_title }}" post_body="{{ $post->post }}" post_id="{{ $post->id }}">編集</span>
+                  <a href="#" class="delete-modal-open">削除</a>
+              @endif
           </div>
         </div>
 
@@ -57,10 +60,19 @@
     <form action="{{ route('post.edit') }}" method="post">
       <div class="w-100">
         <div class="modal-inner-title w-50 m-auto">
-          <input type="text" name="post_title" placeholder="タイトル" class="w-100">
+            <input type="text" name="post_title" placeholder="タイトル" class="w-100"
+                value="{{ old('post_title', $post->post_title) }}">
+
+            @error('post_title')
+                <p class="text-danger">{{ $message }}</p>
+            @enderror
         </div>
         <div class="modal-inner-body w-50 m-auto pt-3 pb-3">
-          <textarea placeholder="投稿内容" name="post_body" class="w-100"></textarea>
+            <textarea placeholder="投稿内容" name="post_body" class="w-100">{{ old('post_body', $post->post) }}</textarea>
+
+            @error('post_body')
+                <p class="text-danger">{{ $message }}</p>
+            @enderror
         </div>
         <div class="w-50 m-auto edit-modal-btn d-flex">
           <a class="js-modal-close btn btn-danger d-inline-block" href="">閉じる</a>
@@ -72,4 +84,29 @@
     </form>
   </div>
 </div>
+{{-- 削除確認モーダル --}}
+<div class="modal delete-modal">
+    <div class="modal__bg delete-modal-close"></div>
+    <div class="modal__content">
+        <div class="w-100 p-3 text-center">
+            <p>この投稿を削除します。よろしいでしょうか？</p>
+
+            <div class="d-flex justify-content-center">
+                <a href="#" class="delete-modal-close btn btn-secondary mr-3">キャンセル</a>
+                <a href="{{ route('post.delete', ['id' => $post->id]) }}" class="btn btn-danger">削除する</a>
+            </div>
+        </div>
+    </div>
+</div>
+{{-- バリデーションエラー時に編集モーダルを再表示する --}}
+@if ($errors->has('post_title') || $errors->has('post_body'))
+    <script>
+        // ページ内のJavaScript読み込み完了後に編集モーダルを表示する
+        window.addEventListener('load', function () {
+            if (window.jQuery) {
+                $('.js-modal').fadeIn();
+            }
+        });
+    </script>
+@endif
 </x-sidebar>

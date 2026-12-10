@@ -57,16 +57,34 @@ class PostsController extends Controller
         return redirect()->route('post.show');
     }
 
-    public function postEdit(Request $request){
-        Post::where('id', $request->post_id)->update([
+    // 投稿内容を編集する
+    public function postEdit(PostFormRequest $request){
+        // 編集対象の投稿を取得する
+        $post = Post::findOrFail($request->post_id);
+
+        // 自分の投稿以外は編集できないようにする
+        abort_unless($post->user_id == Auth::id(), 403);
+
+        // バリデーション済みの内容で投稿を更新する
+        $post->update([
             'post_title' => $request->post_title,
             'post' => $request->post_body,
         ]);
+
         return redirect()->route('post.detail', ['id' => $request->post_id]);
     }
 
+    // 投稿を削除する
     public function postDelete($id){
-        Post::findOrFail($id)->delete();
+        // 削除対象の投稿を取得する
+        $post = Post::findOrFail($id);
+
+        // 自分の投稿以外は削除できないようにする
+        abort_unless($post->user_id == Auth::id(), 403);
+
+        // 投稿を削除する
+        $post->delete();
+
         return redirect()->route('post.show');
     }
     public function mainCategoryCreate(Request $request){

@@ -63,4 +63,18 @@ $(function () {
     return false;
   });
 
+  // 削除ボタンをクリックしたときに確認モーダルを表示する
+  $(document).on('click', '.delete-modal-open', function (e) {
+    e.preventDefault();
+    $('.delete-modal').fadeIn();
+    return false;
+  });
+
+  // 削除確認モーダルを閉じる
+  $(document).on('click', '.delete-modal-close', function (e) {
+    e.preventDefault();
+    $('.delete-modal').fadeOut();
+    return false;
+  });
+
 });
