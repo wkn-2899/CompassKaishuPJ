@@ -27,8 +27,9 @@ class Post extends Model
         // リレーションの定義
     }
 
-    // コメント数
+    // コメント数を取得する
     public function commentCounts($post_id){
-        return Post::with('postComments')->find($post_id)->postComments();
+        // 指定された投稿のコメント件数を取得する
+        return Post::findOrFail($post_id)->postComments()->count();
     }
 }
