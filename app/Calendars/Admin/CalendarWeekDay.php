@@ -23,22 +23,32 @@ class CalendarWeekDay{
     return $this->carbon->format("Y-m-d");
   }
 
+  // 各部の予約人数を表示する
   function dayPartCounts($ymd){
     $html = [];
+
+    // 各部の予約枠と予約者情報を取得する
     $one_part = ReserveSettings::with('users')->where('setting_reserve', $ymd)->where('setting_part', '1')->first();
     $two_part = ReserveSettings::with('users')->where('setting_reserve', $ymd)->where('setting_part', '2')->first();
     $three_part = ReserveSettings::with('users')->where('setting_reserve', $ymd)->where('setting_part', '3')->first();
 
     $html[] = '<div class="text-left">';
+
+    // 1部の予約人数を表示する
     if($one_part){
-      $html[] = '<p class="day_part m-0 pt-1">1部</p>';
+      $html[] = '<p class="day_part m-0 pt-1">1部：'.$one_part->users->count().'人</p>';
     }
+
+    // 2部の予約人数を表示する
     if($two_part){
-      $html[] = '<p class="day_part m-0 pt-1">2部</p>';
+      $html[] = '<p class="day_part m-0 pt-1">2部：'.$two_part->users->count().'人</p>';
     }
+
+    // 3部の予約人数を表示する
     if($three_part){
-      $html[] = '<p class="day_part m-0 pt-1">3部</p>';
+      $html[] = '<p class="day_part m-0 pt-1">3部：'.$three_part->users->count().'人</p>';
     }
+
     $html[] = '</div>';
 
     return implode("", $html);

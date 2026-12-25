@@ -16,8 +16,13 @@ class CalendarWeekDay{
     return "day-" . strtolower($this->carbon->format("D"));
   }
 
+  // 今日より前の日付なら、過去日用のクラス名を返す
   function pastClassName(){
-    return;
+      if($this->carbon->lt(Carbon::today())){
+          return "past-date";
+      }
+
+      return "";
   }
 
   /**

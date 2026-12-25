@@ -5,6 +5,10 @@ class CalendarWeekBlankDay extends CalendarWeekDay{
   function getClassName(){
     return "day-blank";
   }
+  // 月外の空白セルには過去日用のクラスを付けない
+  function pastClassName(){
+    return '';
+  }
 
   /**
    * @return

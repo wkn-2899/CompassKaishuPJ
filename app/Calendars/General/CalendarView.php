@@ -40,31 +40,54 @@ class CalendarView{
         $startDay = $this->carbon->copy()->format("Y-m-01");
         $toDay = $this->carbon->copy()->format("Y-m-d");
 
-        if($startDay <= $day->everyDay() && $toDay >= $day->everyDay()){
-          $html[] = '<td class="calendar-td">';
-        }else{
-          $html[] = '<td class="calendar-td '.$day->getClassName().'">';
-        }
+        // 日付セルに曜日クラスと過去日用クラスを設定する
+        $html[] = '<td class="calendar-td '.$day->getClassName().' '.$day->pastClassName().'">';
+
         $html[] = $day->render();
 
+        // ログイン中のユーザーが当日分の予約をしているか確認する
         if(in_array($day->everyDay(), $day->authReserveDay())){
-          $reservePart = $day->authReserveDate($day->everyDay())->first()->setting_part;
-          if($reservePart == 1){
-            $reservePart = "リモ1部";
-          }else if($reservePart == 2){
-            $reservePart = "リモ2部";
-          }else if($reservePart == 3){
-            $reservePart = "リモ3部";
-          }
-          if($startDay <= $day->everyDay() && $toDay >= $day->everyDay()){
-            $html[] = '<p class="m-auto p-0 w-75" style="font-size:12px"></p>';
-            $html[] = '<input type="hidden" name="getPart[]" value="" form="reserveParts">';
-          }else{
-            $html[] = '<button type="submit" class="btn btn-danger p-0 w-75" name="delete_date" style="font-size:12px" value="'. $day->authReserveDate($day->everyDay())->first()->setting_reserve .'">'. $reservePart .'</button>';
-            $html[] = '<input type="hidden" name="getPart[]" value="" form="reserveParts">';
-          }
+
+            // 予約している部数を取得する
+            $reservePart = $day->authReserveDate($day->everyDay())->first()->setting_part;
+
+            // 部数を表示用の文字列に変換する
+            if($reservePart == 1){
+                $reservePart = "リモ1部";
+            }else if($reservePart == 2){
+                $reservePart = "リモ2部";
+            }else if($reservePart == 3){
+                $reservePart = "リモ3部";
+            }
+
+            // 過去日は参加した部数だけを表示する
+            if($day->pastClassName() == "past-date"){
+                $html[] = '<p class="m-auto p-0 w-75" style="font-size:12px">'.$reservePart.'</p>';
+                $html[] = '<input type="hidden" name="getPart[]" value="" form="reserveParts">';
+
+            }else if($startDay <= $day->everyDay() && $toDay >= $day->everyDay()){
+                $html[] = '<p class="m-auto p-0 w-75" style="font-size:12px"></p>';
+                $html[] = '<input type="hidden" name="getPart[]" value="" form="reserveParts">';
+
+            }else{
+                // 予約済みボタンを押すとキャンセル確認モーダルを表示する
+                // 予約枠のIDを取得する
+                $reserveSetting = $day->authReserveDate($day->everyDay())->first();
+
+                // 予約済みボタンを押すとキャンセル確認モーダルを表示する
+                $html[] = '<button type="button" class="btn btn-danger p-0 w-75 cancel-modal-open" data-date="'.$day->everyDay().'" data-part="'.$reservePart.'" data-reserve="'.$reserveSetting->id.'" style="font-size:12px">'.$reservePart.'</button>';
+                $html[] = '<input type="hidden" name="getPart[]" value="" form="reserveParts">';
+            }
+
         }else{
-          $html[] = $day->selectPart($day->everyDay());
+
+            // 過去日で予約していない場合は受付終了と表示する
+            if($day->pastClassName() == "past-date"){
+                $html[] = '<p class="m-auto p-0 w-75" style="font-size:12px">受付終了</p>';
+                $html[] = '<input type="hidden" name="getPart[]" value="" form="reserveParts">';
+            }else{
+        $html[] = $day->selectPart($day->everyDay());
+            }
         }
         $html[] = $day->getDate();
         $html[] = '</td>';

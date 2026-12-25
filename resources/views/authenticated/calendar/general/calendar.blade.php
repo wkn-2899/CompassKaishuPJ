@@ -13,4 +13,29 @@
     </div>
   </div>
 </div>
+<!-- キャンセル確認モーダル -->
+<div class="modal fade" id="cancelConfirmModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">予約キャンセル確認</h5>
+        <button type="button" class="close" data-dismiss="modal">
+          <span>&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p>予約日：<span id="cancelDate"></span></p>
+        <p>予約時間（場所と部数）：<span id="cancelPart"></span></p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">閉じる</button>
+        <button type="submit" class="btn btn-danger" form="deleteParts" id="cancelSubmit">キャンセルする</button>
+      </div>
+
+    </div>
+  </div>
+</div>
 </x-sidebar>
