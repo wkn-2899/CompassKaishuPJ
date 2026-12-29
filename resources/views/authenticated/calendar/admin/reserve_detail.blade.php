@@ -13,16 +13,25 @@
             return $reservePerson->users->count();
         }) }}人
     </p>
+
     <div class="h-75 border">
-      <table class="">
+      <table class="w-100">
         <tr class="text-center">
           <th class="w-25">ID</th>
           <th class="w-25">名前</th>
+          <th class="w-25">予約場所</th>
         </tr>
-        <tr class="text-center">
-          <td class="w-25"></td>
-          <td class="w-25"></td>
-        </tr>
+
+        <!-- 予約しているユーザーの情報を表示する -->
+        @foreach($reservePersons as $reservePerson)
+          @foreach($reservePerson->users as $user)
+            <tr class="text-center">
+              <td class="w-25">{{ $user->id }}</td>
+              <td class="w-25">{{ $user->over_name }} {{ $user->under_name }}</td>
+              <td class="w-25">リモート</td>
+            </tr>
+          @endforeach
+        @endforeach
       </table>
     </div>
   </div>
